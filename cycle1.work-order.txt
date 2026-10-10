@@ -1,0 +1,17 @@
+Objective: Generate the prose documentation for the `wo-lint` work-order static checker via live DeepSeek generation through the pipeline driver: the lint-rules reference and a findings report on a planted-defect sample work order. Precise prose, no code — the generative part of the wo-lint dogfood (the checker itself is built deterministically).
+
+Development rules:
+- Production prose only. No filler, no placeholders, no lorem ipsum.
+- Quota budget cap: at most 2 provider calls total (2 prose units x 1 attempt; no retries per the hard-stop rule), 8192 output tokens max per call (chain-of-thought eats the budget -- request generously). Adapter paces at <=6 RPM. Stop before exceeding.
+- Provider allow-list: deepseek ONLY (model deepseek-flash). Prose generation only -- DeepSeek is disqualified for codegen by the standing chain-of-thought leak defect.
+- No secret material in prompts, logs, or artifacts. If any appears, fail closed: stop the unit, report, do not retry blindly.
+- Fail-closed on guard trip: if a provider guard trips mid-run, stop dispatch, keep completed work, record the trip.
+- Preserve existing work. Write scope: ~/workspace/dogfood/track-d/wo-linter/ only.
+
+Goal 1 [prose]: Write LINT-RULES.md.
+Reference documentation for the wo-lint static checker rules. Cover each rule with a one-paragraph rationale: numbered goals must be sequential starting at 1; every goal line must carry a bracketed type tag ([inspect]/[implement]/[test]/[prose]); every goal must have a Done-When line; the objective section must be non-empty; development rules section must be present; no duplicate goal numbers; goal text must not be empty. Explain what each rule catches and why it matters before factory ingest. Prose only, no code.
+Done-When: LINT-RULES.md exists in ~/workspace/dogfood/track-d/wo-linter/ and documents all seven rules with rationales.
+
+Goal 2 [prose]: Write SAMPLE-FINDINGS.md.
+A findings report as if wo-lint ran on a work order with planted defects: goals numbered 1, 2, 4 (missing 3), one goal with no bracketed type tag, one goal with no Done-When line, and an empty objective section. Report each finding with the rule violated, the offending line, and a one-line suggested fix. Write it as a realistic lint report a developer would act on. Prose only, no code.
+Done-When: SAMPLE-FINDINGS.md exists and reports all four planted defects with rule, line, and fix.
