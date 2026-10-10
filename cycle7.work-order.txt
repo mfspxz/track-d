@@ -1,0 +1,17 @@
+Objective: Generate the prose documentation for the `org-test` factory test runner via live DeepSeek generation through the pipeline driver: the testing-model document and the test-report reading guide. Precise prose, no code — the generative part of the org-test dogfood (the runner itself is built deterministically).
+
+Development rules:
+- Production prose only. No filler, no placeholders, no lorem ipsum.
+- Quota budget cap: at most 2 provider calls total (2 prose units x 1 attempt; no retries per the hard-stop rule), 8192 output tokens max per call (chain-of-thought eats the budget -- request generously). Adapter paces at <=6 RPM. Stop before exceeding.
+- Provider allow-list: deepseek ONLY (model deepseek-flash). Prose generation only -- DeepSeek is disqualified for codegen by the standing chain-of-thought leak defect.
+- No secret material in prompts, logs, or artifacts. If any appears, fail closed: stop the unit, report, do not retry blindly.
+- Fail-closed on guard trip: if a provider guard trips mid-run, stop dispatch, keep completed work, record the trip.
+- Preserve existing work. Write scope: ~/workspace/dogfood/track-d/org-test/ only.
+
+Goal 1 [prose]: Write TESTING-MODEL.md.
+Document how factory testing works end to end: each generated organelle ships unit tests in its worktree (the worker runs them and records test_pass in the unit receipt); the composer assembles units and runs `cargo test` on the assembly, capturing test_output_tail; test_results.json records the aggregate passed/failed counts; the composition receipt binds test_pass for the whole build. Explain what test_pass proves (the tests the builder wrote passed) and what it does not prove (test quality, coverage, or that the organelle does the right thing — tests are claims by the same builder). Distinguish unit tests, integration tests, and doc tests in cargo output. Prose only, no code.
+Done-When: TESTING-MODEL.md exists in ~/workspace/dogfood/track-d/org-test/ and covers the four stages plus the test_pass limitation.
+
+Goal 2 [prose]: Write TEST-REPORT-GUIDE.md.
+A practical guide to reading factory test reports: how to parse `cargo test` output (the "running N tests" / "test result: ok. X passed" lines, per-test ok/FAILED lines); what test_output_tail in the composition receipt contains and what is truncated away; how to tell a unit-test failure from an assembly-integration failure; what to do when test_results.json says failed > 0 (which worktree to inspect, which receipt to re-read); red flags (0 tests run, all tests ignored, compile warnings treated as pass). Concrete and actionable. Prose only, no code.
+Done-When: TEST-REPORT-GUIDE.md exists and covers parsing, tail contents, failure triage, and at least two red flags.
