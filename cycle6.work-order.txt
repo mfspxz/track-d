@@ -1,0 +1,17 @@
+Objective: Generate the prose documentation for the `compose-plan` factory composition planner via live DeepSeek generation through the pipeline driver: the composition model document and the type-wiring guide. Precise prose, no code — the generative part of the compose-plan dogfood (the planner itself is built deterministically).
+
+Development rules:
+- Production prose only. No filler, no placeholders, no lorem ipsum.
+- Quota budget cap: at most 2 provider calls total (2 prose units x 1 attempt; no retries per the hard-stop rule), 8192 output tokens max per call (chain-of-thought eats the budget -- request generously). Adapter paces at <=6 RPM. Stop before exceeding.
+- Provider allow-list: deepseek ONLY (model deepseek-flash). Prose generation only -- DeepSeek is disqualified for codegen by the standing chain-of-thought leak defect.
+- No secret material in prompts, logs, or artifacts. If any appears, fail closed: stop the unit, report, do not retry blindly.
+- Fail-closed on guard trip: if a provider guard trips mid-run, stop dispatch, keep completed work, record the trip.
+- Preserve existing work. Write scope: ~/workspace/dogfood/track-d/compose-plan/ only.
+
+Goal 1 [prose]: Write COMPOSITION-MODEL.md.
+Document how factory composition works per ~/workspace/organelle/composer/src/lib.rs: Composer::new(name, layer) creates the composition scope; add() registers boxed organelles; wire() connects a source organelle's output to a target organelle's input by TypeRef; run() executes membrane-in/execute/membrane-out across the wired graph and returns a CompositionReceipt. Explain the fractal property (Composed implements Organelle, so a composition can be added to a larger composition), what the receipt proves (units run, plan_hash, test results), and where composition can fail (unwired inputs, type mismatches at wire time, a unit's membrane rejection). Prose only, no code.
+Done-When: COMPOSITION-MODEL.md exists in ~/workspace/dogfood/track-d/compose-plan/ and covers new/add/wire/run, the fractal, the receipt, and three failure modes.
+
+Goal 2 [prose]: Write WIRING-GUIDE.md.
+A practical guide to wiring organelles by type: how to read a unit's declared inputs/outputs (TypeRef layer + name); matching rules (same layer, same name; what happens on mismatch); ordering (topological — a unit runs after its input sources); detecting unwired inputs and duplicate drivers before run; layer discipline (a Domain organelle should not silently consume Global types it did not declare); debugging a membrane rejection in a wired graph (which unit rejected, with what inputs). Concrete and actionable. Prose only, no code.
+Done-When: WIRING-GUIDE.md exists and covers matching, ordering, unwired-input detection, layer discipline, and membrane-rejection debugging.
