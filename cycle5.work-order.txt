@@ -1,0 +1,17 @@
+Objective: Generate the prose documentation for the `wo-bridge` pipeline-to-factory bridge via live DeepSeek generation through the pipeline driver: the concept-mapping document and the honest limits document. Precise prose, no code — the generative part of the wo-bridge dogfood (the bridge itself is built deterministically).
+
+Development rules:
+- Production prose only. No filler, no placeholders, no lorem ipsum.
+- Quota budget cap: at most 2 provider calls total (2 prose units x 1 attempt; no retries per the hard-stop rule), 8192 output tokens max per call (chain-of-thought eats the budget -- request generously). Adapter paces at <=6 RPM. Stop before exceeding.
+- Provider allow-list: deepseek ONLY (model deepseek-flash). Prose generation only -- DeepSeek is disqualified for codegen by the standing chain-of-thought leak defect.
+- No secret material in prompts, logs, or artifacts. If any appears, fail closed: stop the unit, report, do not retry blindly.
+- Fail-closed on guard trip: if a provider guard trips mid-run, stop dispatch, keep completed work, record the trip.
+- Preserve existing work. Write scope: ~/workspace/dogfood/track-d/wo-bridge/ only.
+
+Goal 1 [prose]: Write BRIDGE-MAPPING.md.
+Document how pipeline work-order concepts map to factory build concepts: numbered goals become factory units (one unit per goal, goal text becomes the unit prompt); the objective becomes the build's top-level intent; development rules become build constraints carried into the job; the input work order's SHA-256 becomes the factory input_hash provenance anchor; pipeline tiers (T3/T2/T1) correspond to factory composition levels (units compose into larger organelles). Include the POST /build request shape (work_order text in, {job_id, input_hash} out, 202 accepted). Prose only, no code.
+Done-When: BRIDGE-MAPPING.md exists in ~/workspace/dogfood/track-d/wo-bridge/ and maps all five concept pairs plus the /build shape.
+
+Goal 2 [prose]: Write BRIDGE-LIMITS.md.
+An honest limits document for the bridge. State plainly: the factory assembly is hardcoded Rust — it emits Rust organelles, not Python CLIs or arbitrary artifacts, so the bridge cannot make the factory build things outside its Rust-organelle shape; the bridge does not validate that a work order is factory-suitable (a Python CLI work order will be accepted and produce a Rust organelle that does not satisfy it); the bridge never invents factory capabilities; build execution is asynchronous (202 accepted, poll for results); the bridge is a transport adapter, not a semantic translator. Close with what the bridge is actually good for. Prose only, no code.
+Done-When: BRIDGE-LIMITS.md exists and states all five limits honestly plus the legitimate use case.
