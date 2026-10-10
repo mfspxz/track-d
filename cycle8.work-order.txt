@@ -1,0 +1,17 @@
+Objective: Generate the prose documentation for the `interop-check` Rust/Python interop rig via live DeepSeek generation through the pipeline driver: the JSON contract document and the interop failure-mode catalog. Precise prose, no code — the generative part of the interop-check dogfood (the rig itself is built deterministically).
+
+Development rules:
+- Production prose only. No filler, no placeholders, no lorem ipsum.
+- Quota budget cap: at most 2 provider calls total (2 prose units x 1 attempt; no retries per the hard-stop rule), 8192 output tokens max per call (chain-of-thought eats the budget -- request generously). Adapter paces at <=6 RPM. Stop before exceeding.
+- Provider allow-list: deepseek ONLY (model deepseek-flash). Prose generation only -- DeepSeek is disqualified for codegen by the standing chain-of-thought leak defect.
+- No secret material in prompts, logs, or artifacts. If any appears, fail closed: stop the unit, report, do not retry blindly.
+- Fail-closed on guard trip: if a provider guard trips mid-run, stop dispatch, keep completed work, record the trip.
+- Preserve existing work. Write scope: ~/workspace/dogfood/track-d/interop-check/ only.
+
+Goal 1 [prose]: Write INTEROP-CONTRACT.md.
+Document the JSON contract between the Rust factory and Python tooling: serde_json emits field names as declared (snake_case preserved), Rust String becomes JSON string, u64/i64 become JSON numbers, bool stays bool, Option<T> becomes value-or-null, Vec<T> becomes array, HashMap becomes object; Python's json module round-trips all of these losslessly except large integers beyond 2^53 (float coercion risk in other consumers, not Python ints) and non-UTF8 byte strings (serde rejects; Python surrogateescape). State the canonical rules both sides must follow: UTF-8 only, no NaN/Infinity (serde_json rejects by default), datetimes as ISO-8601 strings not numbers, missing vs null distinguished deliberately. Prose only, no code.
+Done-When: INTEROP-CONTRACT.md exists in ~/workspace/dogfood/track-d/interop-check/ and covers the type mapping plus all four canonical rules.
+
+Goal 2 [prose]: Write INTEROP-FAILURES.md.
+A catalog of real Rust/Python JSON interop failure modes with symptom and fix for each: integer beyond 2^53 losing precision in a downstream JS consumer; NaN/Infinity emitted by Python's json (allow_nan default) rejected by serde_json; Rust enum with data serialized as {"Variant": ...} vs Python expecting a flat string; Python tuple becoming JSON array then failing a Rust fixed-size array; trailing data after the JSON document; duplicate object keys (last-wins, silent); BOM at document start; datetime as epoch float vs ISO string. At least six modes, each with symptom and fix. Prose only, no code.
+Done-When: INTEROP-FAILURES.md exists with at least six failure modes, each with symptom and fix.
