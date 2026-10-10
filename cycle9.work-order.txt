@@ -1,0 +1,17 @@
+Objective: Generate the prose documentation for the `build-ledger` app via live DeepSeek generation through the pipeline driver: the entry schema reference and the build-entry writing guide. Small, real, shippable prose -- the generative third of the build-ledger dogfood (the buildlog CLI and its tests are built deterministically alongside this run).
+
+Development rules:
+- Production prose only. No filler, no placeholders, no lorem ipsum.
+- Quota budget cap: at most 2 provider calls total (2 prose units x 1 attempt; no retries per the hard-stop rule), 8192 output tokens max per call (chain-of-thought eats the budget -- request generously). Adapter paces at <=6 RPM. Stop before exceeding.
+- Provider allow-list: deepseek ONLY (model deepseek-flash). Prose generation only -- DeepSeek is disqualified for codegen by the standing chain-of-thought leak defect.
+- No secret material in prompts, logs, or artifacts. If any appears, fail closed: stop the unit, report, do not retry blindly.
+- Fail-closed on guard trip: if a provider guard trips mid-run, stop dispatch, keep completed work, record the trip.
+- Preserve existing work. Write scope: ~/workspace/dogfood/track-d/build-ledger/ only.
+
+Goal 1 [implement]: Write LEDGER-SCHEMA.md.
+Entry schema reference for a factory build ledger: the JSONL entry fields (ts UTC ISO timestamp, job_id, input_hash, plan_hash, units list with providers, passed/failed counts, elapsed_secs), append-only rules (never edit, never delete, one JSON object per line), and what must never be recorded (secrets, raw keys, credential material). Precise, complete, no code.
+Done-When: LEDGER-SCHEMA.md exists in ~/workspace/dogfood/track-d/build-ledger/ and documents every field plus the append-only rules and forbidden content.
+
+Goal 2 [implement]: Write BUILD-ENTRY-GUIDE.md.
+Guide prose for what makes a good build entry: what to record at each stage (dispatch, composition, test), how to fill job_id/input_hash/plan_hash reliably, and how to query the ledger for audits (filter by job_id, grep by input_hash, aggregate pass/fail by provider). Prose with shell examples only, no implementation code.
+Done-When: BUILD-ENTRY-GUIDE.md exists and covers all three stages and the audit-query patterns.

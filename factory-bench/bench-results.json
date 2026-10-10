@@ -1,0 +1,22 @@
+[
+  {
+    "n_goals": 1,
+    "wall_secs": 0.321,
+    "planned_units": 1
+  },
+  {
+    "n_goals": 2,
+    "wall_secs": 0.266,
+    "planned_units": 2
+  },
+  {
+    "n_goals": 5,
+    "wall_secs": 0.455,
+    "planned_units": 5
+  },
+  {
+    "n_goals": 10,
+    "wall_secs": 0.178,
+    "planned_units": 10
+  }
+]
