@@ -1,0 +1,17 @@
+Objective: Generate the prose documentation for the `trait-inspect` Rust-trait inspector via live DeepSeek generation through the pipeline driver: a capability report on the Organelle trait and an implementation guide for new organelles. Precise prose, no code — the generative part of the trait-inspect dogfood (the inspector itself is built deterministically).
+
+Development rules:
+- Production prose only. No filler, no placeholders, no lorem ipsum.
+- Quota budget cap: at most 2 provider calls total (2 prose units x 1 attempt; no retries per the hard-stop rule), 8192 output tokens max per call (chain-of-thought eats the budget -- request generously). Adapter paces at <=6 RPM. Stop before exceeding.
+- Provider allow-list: deepseek ONLY (model deepseek-flash). Prose generation only -- DeepSeek is disqualified for codegen by the standing chain-of-thought leak defect.
+- No secret material in prompts, logs, or artifacts. If any appears, fail closed: stop the unit, report, do not retry blindly.
+- Fail-closed on guard trip: if a provider guard trips mid-run, stop dispatch, keep completed work, record the trip.
+- Preserve existing work. Write scope: ~/workspace/dogfood/track-d/trait-inspect/ only.
+
+Goal 1 [prose]: Write TRAIT-CAPABILITIES.md.
+A capability report on the Organelle trait in ~/workspace/organelle/core/src/lib.rs (the trait IS the work order per Zack). Cover: the required methods (name, layer, mutation_class, inputs, outputs, execute) and what each enables; the defaulted membrane methods (membrane, validate_outputs, run) and the membrane-in/execute/membrane-out pipeline; the supporting types (Layer with Global/Domain/Client, MutationClass with compose, Valence Positive/Negative, TypeRef, TypedValue, OrganelleError variants); and Composed as the fractal (a composition that is itself an organelle). Explain what the trait guarantees to the composer and what it leaves to the implementor. Prose only, no code.
+Done-When: TRAIT-CAPABILITIES.md exists in ~/workspace/dogfood/track-d/trait-inspect/ and covers required methods, defaulted methods, all supporting types, and Composed.
+
+Goal 2 [prose]: Write IMPLEMENTATION-GUIDE.md.
+A practical guide for implementing the Organelle trait for a new organelle (example: a word-counter). Steps: choose name/layer/mutation_class; declare inputs/outputs as TypeRef; implement execute returning TypedValue; when to override membrane (domain validation beyond type checks); how Valence is decided by run(); how Composed wires organelles by type; common pitfalls (TypeMismatch from undeclared outputs, forgetting Send+Sync, membrane rejecting on arity). Concrete and actionable. Prose only, no code.
+Done-When: IMPLEMENTATION-GUIDE.md exists and gives steps plus at least three pitfalls.

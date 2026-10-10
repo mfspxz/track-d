@@ -6,3 +6,4 @@ Defects in pipeline/ are FILED, not fixed: ~/workspace/dogfood/_product-defects.
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | wo-linter | 67s (live 24.7s) | 2 | 3629 / ~1567 | $0 | 2/2 prose | 1 (own test: objective-on-header-line) | 6/6 | 1 | PROVEN | WO grammar edge: header-line content — caught by tests |
 | 2 | provcheck | 123s (live ~50s) | 3 (1 empty-visible, retried) | 6473 / ~3056 | $0 | 2/2 prose | 1 (own: raw-bytes vs canonical-JSON hash — found on real demo-job) | 7/7 | 2 | PROVEN | DeepSeek empty-visible-content on long prose (CoT ate budget once); adapter fail-closed + 1 retry recovered |
+| 3 | org-registry | 57s (live ~40s) | 2 | ~5951 / ~2533 (shared usage log interleaves other tracks) | $0 | 2/2 prose | 0 | 7/7 | 0 | PROVEN | none — cleanest cycle yet |
