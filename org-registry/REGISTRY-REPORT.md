@@ -1,0 +1,17 @@
+# Registry Inventory Report
+
+At the time of this inventory, the local factory registry recognizes two real jobs on disk: demo-job and demo-job2. No other job directories or unit references were found in the factory-local state. This report records what the registry can see from its own state files; it does not attempt to reconstruct activity that may have occurred outside this machine.
+
+## demo-job
+
+demo-job contains two units, u1 and u2. Both units are present in the registry view. Their status is recorded only as present and known; no terminal completion marker is exposed in the local registry snapshot, so the registry cannot independently confirm whether each unit finished, failed, or was abandoned. The provider associated with this job is deepseek. The job carries an input_hash beginning 51029b2c and a plan_hash beginning 1820c83f, both truncated in the registry view. No test-result records for u1 or u2 appear in the local registry, so test outcomes are unverified from this inventory. Composition presence is partial but meaningful: the presence of input and plan hashes indicates that composition metadata was captured for the job. No orphaned units were found under demo-job; both u1 and u2 resolve to the job record. Anomalies: the hashes are truncated, which prevents exact matching against source artifacts, and the absence of test records leaves the outcome state blank rather than passing or failing.
+
+## demo-job2
+
+demo-job2 also contains two units, u1 and u2. Both unit references are present, but they are known to the registry only through state.json rather than through a complete job record. As with demo-job, the registry snapshot does not expose a terminal status for either unit; the units are accounted for but not independently verified as completed, failed, or abandoned. No provider is recorded for demo-job2 in the local registry view. The job has no input_hash, plan_hash, or equivalent composition metadata visible to the registry, so composition presence is effectively absent. No test-result records for u1 or u2 appear in the local registry, so test outcomes are unverified. No orphaned units were found under demo-job2; both unit references resolve to the state.json entry. Anomalies: the job lacks provider, hash, and composition metadata; its units are visible only as state entries, which makes it less auditable than demo-job and suggests either an incomplete local import or a job whose registration stopped at the state layer.
+
+## Summary
+
+Across both jobs, the registry sees four unit references: u1 and u2 under demo-job, and u1 and u2 under demo-job2. Providers used: deepseek for demo-job; none recorded for demo-job2. Test outcomes: no test artifacts are present for either job, so no pass or fail result can be confirmed. Composition presence: present but truncated for demo-job; absent for demo-job2. Orphans and anomalies: no orphaned units were detected, but demo-job2 is materially under-described relative to demo-job, and both jobs lack test records in the local registry.
+
+One honest limitation: the registry reads factory-local state only; it cannot verify builds, tests, or composition artifacts that may have been produced on another machine.

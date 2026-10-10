@@ -1,0 +1,17 @@
+Objective: Generate the prose documentation for the `org-registry` factory organelle registry via live DeepSeek generation through the pipeline driver: the registry schema document and an inventory report over the real factory jobs on disk. Precise prose, no code — the generative part of the org-registry dogfood (the registry itself is built deterministically).
+
+Development rules:
+- Production prose only. No filler, no placeholders, no lorem ipsum.
+- Quota budget cap: at most 2 provider calls total (2 prose units x 1 attempt; no retries per the hard-stop rule), 8192 output tokens max per call (chain-of-thought eats the budget -- request generously). Adapter paces at <=6 RPM. Stop before exceeding.
+- Provider allow-list: deepseek ONLY (model deepseek-flash). Prose generation only -- DeepSeek is disqualified for codegen by the standing chain-of-thought leak defect.
+- No secret material in prompts, logs, or artifacts. If any appears, fail closed: stop the unit, report, do not retry blindly.
+- Fail-closed on guard trip: if a provider guard trips mid-run, stop dispatch, keep completed work, record the trip.
+- Preserve existing work. Write scope: ~/workspace/dogfood/track-d/org-registry/ only.
+
+Goal 1 [prose]: Write REGISTRY-SCHEMA.md.
+Document the organelle registry data model as built from factory job dirs (~/workspace/organelle/factory/demo-job, demo-job2): each registry entry holds the job name, unit list from state.json (id, status, worktree, receipt_path), per-unit receipt fields (provider, valence, input_hash, artifact digests, test_pass, elapsed_secs), and composition-level fields (plan_hash, unit_hashes). Define lifecycle states: built (receipts present), tested (test_pass true), composed (composition.json present), orphan (receipts reference missing artifact files). Explain how the registry detects orphans and stale entries. Prose only, no code.
+Done-When: REGISTRY-SCHEMA.md exists in ~/workspace/dogfood/track-d/org-registry/ and defines the entry model plus all four lifecycle states.
+
+Goal 2 [prose]: Write REGISTRY-REPORT.md.
+An inventory report over the two real factory jobs on disk (demo-job: units u1/u2, provider deepseek, input_hash 51029b2c..., plan_hash 1820c83f...; demo-job2: units u1/u2 from state.json). For each job report: unit count and statuses, providers used, test outcomes, composition presence, and any orphans or anomalies found. Close with one honest limitation (the registry reads factory-local state; it cannot verify builds that happened on another machine). Written as a realistic inventory a maintainer would file. Prose only, no code.
+Done-When: REGISTRY-REPORT.md exists and inventories both jobs with per-unit detail and the limitation.
