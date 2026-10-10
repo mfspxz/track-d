@@ -1,0 +1,17 @@
+Objective: Generate the prose documentation for the `provcheck` factory-provenance verifier via live DeepSeek generation through the pipeline driver: the provenance-chain model document and a sample verification report on the factory demo-job. Precise prose, no code — the generative part of the provcheck dogfood (the verifier itself is built deterministically).
+
+Development rules:
+- Production prose only. No filler, no placeholders, no lorem ipsum.
+- Quota budget cap: at most 2 provider calls total (2 prose units x 1 attempt; no retries per the hard-stop rule), 8192 output tokens max per call (chain-of-thought eats the budget -- request generously). Adapter paces at <=6 RPM. Stop before exceeding.
+- Provider allow-list: deepseek ONLY (model deepseek-flash). Prose generation only -- DeepSeek is disqualified for codegen by the standing chain-of-thought leak defect.
+- No secret material in prompts, logs, or artifacts. If any appears, fail closed: stop the unit, report, do not retry blindly.
+- Fail-closed on guard trip: if a provider guard trips mid-run, stop dispatch, keep completed work, record the trip.
+- Preserve existing work. Write scope: ~/workspace/dogfood/track-d/provcheck/ only.
+
+Goal 1 [prose]: Write PROVENANCE-MODEL.md.
+Document the factory provenance chain as implemented in ~/workspace/organelle/factory/demo-job/receipts/: the input work order's SHA-256 anchored as input_hash in every unit receipt and the composition receipt; each unit receipt binding artifact paths to their SHA-256 digests; the composition receipt binding unit_hashes (receipt digests) and a plan_hash. For each link explain what it proves and exactly what breaks (and what an attacker could still do) if that link is tampered. Mention valence and test_pass as claims, not proofs. Prose only, no code.
+Done-When: PROVENANCE-MODEL.md exists in ~/workspace/dogfood/track-d/provcheck/ and covers all four links with per-link tamper analysis.
+
+Goal 2 [prose]: Write VERIFICATION-REPORT.md.
+A verification report as if provcheck ran against the factory demo-job (two units u1/u2, both test_pass true, input_hash 51029b2c..., plan_hash 1820c83f...). Report: input-hash match across composition and both unit receipts (PASS), artifact digest verification for the two .rs artifacts (PASS), unit-hash binding in the composition receipt (PASS), overall verdict PROVENANCE-INTACT, plus one honest limitation (receipts are self-attested by the factory; no external signature). Written as a realistic report a reviewer would sign off on. Prose only, no code.
+Done-When: VERIFICATION-REPORT.md exists and reports all four checks with the verdict and the limitation.

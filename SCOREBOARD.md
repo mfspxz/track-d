@@ -4,3 +4,4 @@ Defects in pipeline/ are FILED, not fixed: ~/workspace/dogfood/_product-defects.
 
 | Cycle | App | Wall | Calls | Tokens (reason/visible) | Cost | Goals | Defects (source) | Tests | Rework | Verdict | Bottleneck |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | wo-linter | 67s (live 24.7s) | 2 | 3629 / ~1567 | $0 | 2/2 prose | 1 (own test: objective-on-header-line) | 6/6 | 1 | PROVEN | WO grammar edge: header-line content — caught by tests |

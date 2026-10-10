@@ -1,0 +1,151 @@
+{
+  "aborted": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "attempt_receipt": {
+        "artifact_ref": "/home/hatch/workspace/compute/runs/run-20261010T091824Z.102298-67710-b283a317/artifacts/task-89d5b6855ffc/att-183d3488f4b0.artifact.md",
+        "artifact_sha256": "bdb2393abaaafa4681e31c50bd3f82ace9b009028ea7a0f0d7ee6cd24ebe727c",
+        "attempt": 0,
+        "attempt_id": "att-183d3488f4b0",
+        "dispatch_receipt": {
+          "artifact_hash": "bdb2393abaaafa4681e31c50bd3f82ace9b009028ea7a0f0d7ee6cd24ebe727c",
+          "artifact_path": "/home/hatch/workspace/compute/runs/run-20261010T091824Z.102298-67710-b283a317/artifacts/task-89d5b6855ffc/att-183d3488f4b0.artifact.md",
+          "completed_at": "2026-10-10T09:18:36Z",
+          "dispatch_id": "dsp-ef0c4647a6f0",
+          "late": false,
+          "receipt_id": "dcpt-0c548a20bcb8",
+          "status": "completed",
+          "task_id": "task-89d5b6855ffc",
+          "verification": {
+            "envelope_id": "wre-a9fe899a5062",
+            "envelope_sha256": "2a1a43d3915d6c484f3b0a7ec43b41a484135aaf8d93826e09423eb7127fb1f8",
+            "prompt_ref": {
+              "prompt_id": "default-tier-rules",
+              "sha256": "18c3dbd60c99757891d0a248b96480e2295280b69a3708e7b736eaea8e231304",
+              "version": "1"
+            },
+            "violations": []
+          }
+        },
+        "envelope_id": "wre-a9fe899a5062",
+        "envelope_sha256": "2a1a43d3915d6c484f3b0a7ec43b41a484135aaf8d93826e09423eb7127fb1f8",
+        "failure_reason": null,
+        "prompt_ref": {
+          "prompt_id": "default-tier-rules",
+          "sha256": "18c3dbd60c99757891d0a248b96480e2295280b69a3708e7b736eaea8e231304",
+          "version": "1"
+        },
+        "receipt_id": "wrc-a41de704ef82",
+        "recorded_at": "2026-10-10T09:18:24.129523+00:00",
+        "schema": "lucidota-sched/1#worker-attempt-receipt",
+        "task_id": "task-89d5b6855ffc",
+        "terminal_state": "completed",
+        "tier": 3
+      },
+      "failure_reason": null,
+      "receipt_digest": "9b21cff893cf755b676705ae0072446699b3e19053168a24232e01df364522de",
+      "receipt_id": "wrc-a41de704ef82",
+      "task_id": "task-89d5b6855ffc",
+      "terminal_state": "completed",
+      "tier": 3
+    },
+    {
+      "attempt": 1,
+      "attempt_receipt": {
+        "artifact_ref": "",
+        "artifact_sha256": "",
+        "attempt": 0,
+        "attempt_id": "att-13fc384609c2",
+        "dispatch_receipt": null,
+        "envelope_id": "wre-b6ede8963920",
+        "envelope_sha256": "5e13b8869002e00c63eef580dc819bf213c689d708f5f2ea4e76af37061b3625",
+        "failure_reason": "adapter_exception: AdapterError: deepseek empty: empty visible content from model",
+        "prompt_ref": {
+          "prompt_id": "default-tier-rules",
+          "sha256": "18c3dbd60c99757891d0a248b96480e2295280b69a3708e7b736eaea8e231304",
+          "version": "1"
+        },
+        "receipt_id": "wrc-373c9e1dbae1",
+        "recorded_at": "2026-10-10T09:18:36.793445+00:00",
+        "schema": "lucidota-sched/1#worker-attempt-receipt",
+        "task_id": "task-f8b5f6c05f55",
+        "terminal_state": "failed",
+        "tier": 3
+      },
+      "failure_reason": "adapter_exception: AdapterError: deepseek empty: empty visible content from model",
+      "receipt_digest": "27b4b4acc0183b4617f2ee0f8fb65597529283fff1b7fab461bd0fda42a00136",
+      "receipt_id": "wrc-373c9e1dbae1",
+      "task_id": "task-f8b5f6c05f55",
+      "terminal_state": "failed",
+      "tier": 3
+    }
+  ],
+  "blocked": [
+    {
+      "task_id": "task-a834115fb68a",
+      "tier": 1
+    }
+  ],
+  "checks": [
+    {
+      "evidence_refs": [
+        "bdb2393abaaafa4681e31c50bd3f82ace9b009028ea7a0f0d7ee6cd24ebe727c"
+      ],
+      "measured": {
+        "bound": true,
+        "content_sha256": "bdb2393abaaafa4681e31c50bd3f82ace9b009028ea7a0f0d7ee6cd24ebe727c"
+      },
+      "op": "t3-completion",
+      "outcome": "pass",
+      "task_id": "task-89d5b6855ffc",
+      "tier": 3
+    }
+  ],
+  "dead_letters": [
+    {
+      "receipt": {
+        "dead_letter_sha256": "389c88db5d354b54cf26051a95647da4d75d77a11e03aa7bde7095b6116ac9e6",
+        "receipt_id": "dlr-task-f8b5f6c05f55-a1",
+        "task_id": "task-f8b5f6c05f55",
+        "terminal_state": "dead_letter",
+        "tier": 3,
+        "ts": "2026-10-10T09:19:17Z",
+        "worker_taxonomy": "RETRYABLE_FAILURE"
+      },
+      "task_id": "task-f8b5f6c05f55",
+      "tier": 3
+    }
+  ],
+  "finished_at": "2026-10-10T09:19:17.641317+00:00",
+  "guard_trips": [],
+  "mode": "live",
+  "plan": {
+    "allocations": 3,
+    "dry_quota_requests": 0,
+    "n_goals": 2,
+    "refusals": [],
+    "t1_kit": 1,
+    "t2_bundles": 0,
+    "t3_units": 2
+  },
+  "provider": "deepseek",
+  "quota": {
+    "log": "quota.jsonl",
+    "used": {
+      "deepseek": 1
+    }
+  },
+  "report_ref": "report.json",
+  "run_id": "run-20261010T091824Z.102298-67710-b283a317",
+  "schema": "lucidota-sched/1#run-receipt",
+  "seal": {
+    "chain_head": "58c3a1d8b746a0e0f4f7964e684d76eeb80febee4d8cae3802ea3ad8807c8b1d",
+    "n_attempts": 2
+  },
+  "started_at": "2026-10-10T09:18:24.104825+00:00",
+  "tamper_events": [],
+  "wall_seconds": 53.536,
+  "work_order_id": "wo-b283a3179202",
+  "work_order_sha256": "b283a3179202ea0d339dccf520d7ad58d1c7b16abae081376d3091b380e8e093"
+}
